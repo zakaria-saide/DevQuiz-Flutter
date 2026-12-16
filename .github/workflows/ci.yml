@@ -1,0 +1,37 @@
+# CI check for DevQuiz.
+# Runs on every push and every pull request.
+# The job is named "check" because branch protection requires "CI / check".
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 1) Download the repository code.
+      - uses: actions/checkout@v4
+
+      # 2) Install Flutter (stable channel, same family as the team).
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      # 3) Download the Dart/Flutter packages listed in pubspec.yaml.
+      - name: Get dependencies
+        run: flutter pub get
+
+      # 4) The code must already be formatted.
+      #    --set-exit-if-changed fails the job if formatting would change a file.
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      # 5) Static analysis: catches errors and lints.
+      - name: Analyze
+        run: flutter analyze
+
+      # 6) Run all unit and widget tests.
+      - name: Test
+        run: flutter test

@@ -1,0 +1,45 @@
+# Code ownership for DevQuiz (see docs/TASKS.md).
+#
+# TODO (T-01): replace @zakaria-saide below with the GitHub usernames of
+# M1, M2, M3, M4 and M5 once every member has joined the repository.
+# Until then, the repository owner reviews everything.
+
+# Default owner for every file not listed below.
+* @zakaria-saide
+
+# M1 - Tech lead: foundation, contracts, home, integration.
+# lib/models/
+# lib/core/
+# lib/main.dart
+# lib/screens/home_screen.dart
+# lib/widgets/empty_state.dart
+# lib/widgets/language_card.dart
+# docs/
+
+# M2 - Domain logic and data.
+# lib/services/
+# lib/data/
+# lib/providers/question_provider.dart
+
+# M3 - Quiz flow.
+# lib/providers/quiz_session_provider.dart
+# lib/screens/level_select_screen.dart
+# lib/screens/quiz_screen.dart
+# lib/widgets/level_card.dart
+# lib/widgets/option_tile.dart
+# lib/widgets/quiz_progress_bar.dart
+
+# M4 - Results, correction, history.
+# lib/providers/history_provider.dart
+# lib/screens/result_screen.dart
+# lib/screens/review_screen.dart
+# lib/screens/history_screen.dart
+# lib/widgets/score_summary.dart
+# lib/widgets/review_item.dart
+# lib/widgets/attempt_tile.dart
+
+# M5 - Question management and QA.
+# lib/screens/question_management_screen.dart
+# lib/screens/question_form_screen.dart
+# lib/widgets/question_tile.dart
+# lib/widgets/confirm_dialog.dart
