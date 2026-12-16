@@ -14,10 +14,14 @@ jobs:
       # 1) Download the repository code.
       - uses: actions/checkout@v4
 
-      # 2) Install Flutter (stable channel, same family as the team).
+      # 2) Install Flutter.
+      #    The version is PINNED (not "latest stable") so CI always runs
+      #    the same SDK as the team machines and pubspec.yaml (Dart 3.7).
+      #    Upgrade it deliberately, in its own PR, after a local check.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.29.0'
 
       # 3) Download the Dart/Flutter packages listed in pubspec.yaml.
       - name: Get dependencies
