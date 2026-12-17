@@ -1,7 +1,8 @@
 // Card of one programming language on the home screen.
 //
-// PHASE 0 SKELETON (owner: M1, polished in task T-10).
-// Presentational widget: it only displays data and calls onTap.
+// Owner: M1 (task T-10). Presentational widget: it only displays
+// [language] and [questionCount], and reports taps through [onTap].
+// It never reads a provider (see AGENTS.md).
 
 import 'package:flutter/material.dart';
 
@@ -14,7 +15,10 @@ class LanguageCard extends StatelessWidget {
     required this.onTap,
   });
 
+  /// Programming language name, for example "Dart".
   final String language;
+
+  /// Number of questions available in this language.
   final int questionCount;
 
   /// Called when the student taps the card.
@@ -31,15 +35,25 @@ class LanguageCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                language,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
+              Icon(
+                Icons.code,
+                size: 28,
+                color: Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(height: 8),
-              Text('$questionCount question(s)'),
+              Text(
+                language,
+                // One line only: a very long name is cut with "...".
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 4),
+              // "(s)" avoids writing two different labels for 0/1/N.
+              Text(
+                '$questionCount question(s)',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ],
           ),
         ),

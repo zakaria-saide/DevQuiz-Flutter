@@ -1,12 +1,14 @@
 // Empty state shown when a list has nothing to display (BR-11).
 //
-// PHASE 0 SKELETON (owner: M1, polished in task T-10).
-// Presentational widget: data comes in through the constructor,
-// the optional button simply calls the given callback.
+// Owner: M1 (task T-10). Presentational widget: data comes in through
+// the constructor, and the optional button only calls onAction.
+// This widget never reads a provider (see AGENTS.md).
 
 import 'package:flutter/material.dart';
 
 /// Icon + message (+ optional action button) for empty lists.
+///
+/// Example: on the home screen when the catalog has no question yet.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
@@ -31,18 +33,30 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 48, color: Theme.of(context).hintColor),
-          const SizedBox(height: 12),
-          Text(message, textAlign: TextAlign.center),
-          // The button is shown only when both values are provided.
-          if (actionLabel != null && onAction != null) ...[
-            const SizedBox(height: 12),
-            ElevatedButton(onPressed: onAction, child: Text(actionLabel!)),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 56,
+              // Normal theme color, softer than the main accent color.
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            // The button appears only when BOTH values are provided.
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 16),
+              ElevatedButton(onPressed: onAction, child: Text(actionLabel!)),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
